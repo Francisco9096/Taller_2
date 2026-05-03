@@ -9,32 +9,41 @@
 <body>
 
   <div class="layout">
-
     <header class="header">
       <h1>Biblioteca Digital</h1>
     </header>
 
     <aside class="filters">
-      <h2>Categorías</h2>
-      <label><input type="checkbox"> Ficción</label>
-      <label><input type="checkbox"> Ciencia</label>
-      <label><input type="checkbox"> Historia</label>
+      <h2>Categorías</h2>    
+        <label>
+          <input type="checkbox" data-category="Ficción">
+          Ficción
+        </label>
+
+        <label>
+          <input type="checkbox" data-category="Ciencia">
+          Ciencia
+        </label>
+
+        <label>
+          <input type="checkbox" data-category="Historia">
+          Historia
+        </label>
     </aside>
 
-    <main class="catalog">
-      <section class="books">
-        <article class="book-card">Libro 1</article>
-        <article class="book-card">Libro 2</article>
-        <article class="book-card">Libro 3</article>
-        <article class="book-card">Libro 4</article>
-      </section>
-    </main>
+
+  <main class="catalog">
+    <section class="books" id="books-container">
+    <!-- Libros generados dinámicamente -->
+  </section>
+
+  </main>
 
     <footer class="footer">
       <p>© 2025 Biblioteca Digital</p>
     </footer>
 
   </div>
-
+  <script src="app.js"></script>
 </body>
 </html>
