@@ -1,49 +1,91 @@
 <!DOCTYPE html>
+<!-- Declaración del tipo de documento: HTML5 -->
 <html lang="es">
+<!-- Idioma principal del documento -->
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <!-- Metadatos del documento (no visibles en la página) -->
+  <meta charset="UTF-8" />
+<!-- Permite usar caracteres especiales como tildes y ñ -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Hace que el sitio sea responsive en dispositivos móviles -->
   <title>Biblioteca Digital</title>
-  <link rel="stylesheet" href="styles.css">
+<!-- Título que aparece en la pestaña del navegador -->
+  <link rel="stylesheet" href="styles.css" />
+<!-- Enlace al archivo de estilos CSS -->
 </head>
-<body>
 
+<body>
+<!-- Cuerpo del documento: todo lo visible para el usuario -->
   <div class="layout">
+
+  <!-- Contenedor GENERAL del sitio.
+       Este div es el que usa CSS Grid para organizar el layout completo -->
+
     <header class="header">
       <h1>Biblioteca Digital</h1>
+      <!-- Título principal de la página -->
     </header>
 
     <aside class="filters">
-      <h2>Categorías</h2>    
-        <label>
-          <input type="checkbox" data-category="Ficción">
-          Ficción
-        </label>
+      <!-- Barra lateral de filtros (categorías) -->
+      <h2>Categorías</h2>
+      <!-- Cada label contiene un checkbox para filtrar libros -->
+      <!-- data-category se usa en JavaScript para saber qué categoría filtrar -->
 
-        <label>
-          <input type="checkbox" data-category="Ciencia">
-          Ciencia
-        </label>
+      <label>
+        <input type="checkbox" data-category="Ficción" />
+        Ficción
+      </label>
 
-        <label>
-          <input type="checkbox" data-category="Historia">
-          Historia
-        </label>
+      <label>
+        <input type="checkbox" data-category="Ciencia" />
+        Ciencia
+      </label>
+
+      <label>
+        <input type="checkbox" data-category="Historia" />
+        Historia
+      </label>
     </aside>
 
+    <main class="catalog">
+      <!-- Contenido principal del sitio -->
+      <section class="books" id="books-container">
+        <!-- Contenedor del catálogo de libros -->
+        <!-- IMPORTANTE:
+             - Este contenedor empieza vacío
+             - Los libros se insertan dinámicamente desde JavaScript
+             - Gracias al id="books-container", JS puede acceder a él -->
 
-  <main class="catalog">
-    <section class="books" id="books-container">
-    <!-- Libros generados dinámicamente -->
-  </section>
-
-  </main>
+      </section>
+    </main>
 
     <footer class="footer">
+      <!-- Pie de página -->
       <p>© 2025 Biblioteca Digital</p>
     </footer>
 
   </div>
+<!-- Fin del contenedor layout -->
+  <!-- ===== MODAL DE RESEÑA ===== -->
+  <!-- Ventana emergente que se muestra al hacer clic en un libro -->
+  <!-- Por defecto está oculta con CSS -->
+
+
+  <!-- ===== Modal de reseña ===== -->
+  <div class="modal" id="book-modal">
+    <div class="modal-content">
+      <button class="close-modal" id="close-modal">×</button>
+      <h2 id="modal-title"></h2>
+      <p id="modal-category"></p>
+      <p id="modal-description"></p>
+    </div>
+  </div>
+
+  <!-- Archivo JavaScript -->
+  <!-- Siempre se coloca al final para asegurar que el HTML ya esté cargado -->
+
   <script src="app.js"></script>
+
 </body>
 </html>
